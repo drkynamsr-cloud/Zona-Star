@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zona Star — ruang untuk berbagi bakat dan kreativitas siswa.">
+  <title>Zona Star — Tunjukkan Bakatmu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✦</span> Zona Star</a>
+    <span class="tagline">Bakatmu layak dilihat dunia.</span>
+    <button id="authOpen" class="button button-light">Masuk / Daftar</button>
+    <button id="logoutBtn" class="button button-light hidden">Keluar</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar card">
+      <div class="side-title">Jelajahi</div>
+      <a href="#feed">⌂ Beranda</a>
+      <a href="#upload">＋ Upload video</a>
+      <a href="#messages">✉ Pesan / DM</a>
+      <div class="side-note">
+        <strong>Temukan bakat baru</strong>
+        <p>Dance, musik, menyanyi, olahraga, seni, dan kreativitas lainnya.</p>
+      </div>
+      <p class="signed-in" id="userLabel">Kamu belum masuk.</p>
+    </aside>
+
+    <section class="content">
+      <section class="welcome card">
+        <div>
+          <p class="eyebrow">PANGGUNG KREATIVITAS</p>
+          <h1>Tunjukkan bakatmu.<br><span>Dapatkan apresiasinya.</span></h1>
+          <p class="welcome-text">Tempat berbagi video karya, menemukan inspirasi, dan saling mendukung.</p>
+          <a class="button button-primary" href="#upload">Mulai berbagi</a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">✦<span>♫</span>✧</div>
+      </section>
+
+      <section id="upload" class="card upload-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">KARYA BARU</p><h2>Upload video</h2></div>
+          <span class="pill">MP4 / WebM</span>
+        </div>
+        <p class="muted">Masuk terlebih dahulu untuk mengunggah video ke galeri publik.</p>
+        <form id="uploadForm">
+          <label class="field-label" for="videoTitle">Judul video</label>
+          <input id="videoTitle" maxlength="80" placeholder="Contoh: Cover lagu pertamaku" required>
+          <label class="field-label" for="videoCategory">Kategori</label>
+          <select id="videoCategory">
+            <option>Dance</option><option>Menyanyi</option><option>Musik</option>
+            <option>Olahraga</option><option>Seni</option><option>Lainnya</option>
+          </select>
+          <label class="field-label" for="videoFile">Pilih video (maks. 50 MB)</label>
+          <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime" required>
+          <button class="button button-primary" type="submit">Upload video</button>
+          <p id="uploadStatus" class="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="feed" class="feed-section">
+        <div class="section-heading feed-heading">
+          <div><p class="eyebrow">KARYA KOMUNITAS</p><h2>Video terbaru</h2></div>
+          <button id="refreshBtn" class="button button-light">↻ Muat ulang</button>
+        </div>
+        <div id="feedList" class="feed-list">
+          <div class="empty card">Video akan muncul di sini setelah kamu menghubungkan Supabase.</div>
+        </div>
+      </section>
+
+      <section id="messages" class="card messages-card">
+        <div class="section-heading"><div><p class="eyebrow">TERHUBUNG</p><h2>Pesan pribadi</h2></div></div>
+        <p class="muted">DM hanya tersedia untuk pengguna yang sudah masuk. Gunakan nama pengguna tujuan.</p>
+        <div class="dm-row">
+          <input id="dmUsername" placeholder="Username tujuan, contoh: key123">
+          <button id="loadDmBtn" class="button button-light">Buka chat</button>
+        </div>
+        <div id="chatWith" class="chat-with"></div>
+        <div id="chatMessages" class="chat-messages"><p class="muted">Pilih pengguna untuk mulai chat.</p></div>
+        <form id="dmForm" class="dm-row">
+          <input id="dmText" maxlength="1000" placeholder="Tulis pesan..." autocomplete="off">
+          <button class="button button-primary" type="submit">Kirim</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer>© 2026 Zona Star · Berbagi karya dengan positif dan saling menghargai.</footer>
+
+  <dialog id="authDialog" class="auth-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Tutup">×</button></form>
+    <p class="eyebrow">SELAMAT DATANG</p><h2>Masuk ke Zona Star</h2>
+    <form id="authForm">
+      <label class="field-label" for="username">Username (untuk daftar)</label>
+      <input id="username" maxlength="24" placeholder="misalnya: key123">
+      <label class="field-label" for="email">Email</label>
+      <input id="email" type="email" required placeholder="nama@email.com">
+      <label class="field-label" for="password">Password</label>
+      <input id="password" type="password" minlength="8" required placeholder="Minimal 8 karakter">
+      <div class="auth-actions">
+        <button id="loginBtn" class="button button-light" type="button">Masuk</button>
+        <button id="signupBtn" class="button button-primary" type="button">Daftar</button>
+      </div>
+      <p id="authStatus" class="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
